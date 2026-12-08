@@ -1,0 +1,20 @@
+{
+  "name": "antigravity-proxy-tray",
+  "version": "2.0.1",
+  "description": "Antigravity model proxy tray shell (Electron)",
+  "private": true,
+  "main": "src/main.js",
+  "author": "local",
+  "license": "Apache-2.0",
+  "scripts": {
+    "assets": "node scripts/prepare-assets.js",
+    "start": "electron .",
+    "start:hidden": "electron . --hidden",
+    "prepack": "node scripts/prepare-assets.js",
+    "dist": "node scripts/prepare-assets.js && electron-builder --win portable nsis"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.0.12"
+  }
+}

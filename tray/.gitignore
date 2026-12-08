@@ -1,0 +1,6 @@
+node_modules/
+dist-app/
+assets/icon.png
+assets/trayTemplate.png
+assets/trayTemplate@2x.png
+*.log

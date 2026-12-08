@@ -1,0 +1,37 @@
+# tray/ 构建配置（P6）
+# 壳不打包代理本体，运行时通过 ANTIGRAVITY_ADDON_ROOT 定位仓库脚本与 dist 产物。
+appId: dev.local.antigravity.proxy.tray
+productName: Antigravity Proxy Tray
+copyright: ""
+
+directories:
+  output: dist-app
+  buildResources: assets
+
+files:
+  - src/**/*
+  - assets/**/*
+  - package.json
+  - "!**/*.map"
+
+win:
+  target:
+    - portable
+    - nsis
+    - zip
+  icon: assets/icon.png
+  artifactName: ${productName}-${version}-${arch}.${ext}
+
+portable:
+  artifactName: ${productName}-${version}-portable.${ext}
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  shortcutName: Antigravity Proxy Tray
+
+mac:
+  category: public.app-category.developer-tools
+  icon: assets/icon.png
+  target: [dir]
